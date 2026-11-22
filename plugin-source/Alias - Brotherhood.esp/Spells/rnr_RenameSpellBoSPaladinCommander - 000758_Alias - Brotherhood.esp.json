@@ -18,7 +18,6 @@
       "Conditions": [
         {
           "MutagenObjectType": "ConditionFloat",
-          "Unknown1": "0x000000",
           "Data": {
             "MutagenObjectType": "FunctionConditionData",
             "Function": "IsUnique"

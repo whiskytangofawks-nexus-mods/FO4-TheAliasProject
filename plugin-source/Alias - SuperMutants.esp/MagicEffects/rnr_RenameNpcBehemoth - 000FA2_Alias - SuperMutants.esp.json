@@ -7,11 +7,6 @@
         "Name": "RenameNpcEffect",
         "Properties": [
           {
-            "MutagenObjectType": "ScriptObjectProperty",
-            "Name": "aliasScript",
-            "Object": "000802:Alias.esp"
-          },
-          {
             "MutagenObjectType": "ScriptStructListProperty",
             "Name": "NamesLists",
             "Structs": [
@@ -54,6 +49,11 @@
                 ]
               }
             ]
+          },
+          {
+            "MutagenObjectType": "ScriptObjectProperty",
+            "Name": "aliasScript",
+            "Object": "000802:Alias.esp"
           },
           {
             "MutagenObjectType": "ScriptStringProperty",

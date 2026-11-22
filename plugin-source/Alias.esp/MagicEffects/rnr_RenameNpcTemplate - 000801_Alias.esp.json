@@ -8,6 +8,13 @@
         "Name": "RenameNpcEffect",
         "Properties": [
           {
+            "MutagenObjectType": "ScriptStructListProperty",
+            "Name": "NamesLists",
+            "Structs": [
+              {}
+            ]
+          },
+          {
             "MutagenObjectType": "ScriptObjectProperty",
             "Name": "aliasScript",
             "Object": "000802:Alias.esp"
@@ -16,13 +23,6 @@
             "MutagenObjectType": "ScriptStringProperty",
             "Name": "reqPartialNameFilter",
             "Data": "aider"
-          },
-          {
-            "MutagenObjectType": "ScriptStructListProperty",
-            "Name": "NamesLists",
-            "Structs": [
-              {}
-            ]
           }
         ]
       }
