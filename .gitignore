@@ -42,3 +42,5 @@
 !/Alias-robots_DISTR.ini
 !/Scripts/
 !/Scripts/**
+!/.github/
+!/.github/**
