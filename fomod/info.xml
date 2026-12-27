@@ -1,0 +1,10 @@
+<fomod>
+	<Name>Alias</Name>
+	<Author>WhiskyTangoFox</Author>
+	<Version>2.8.0</Version>
+	<Website>https://www.nexusmods.com/fallout4/mods/66355</Website>
+	<Description>Dynamically generates random names for Settlers, Raiders, Gunners, Ghouls, Mutants, Robots, and even animals using SPID. Fully modular, legendary only versions available.</Description>
+	<Groups>
+		<element>NPC</element>
+	</Groups>
+</fomod>

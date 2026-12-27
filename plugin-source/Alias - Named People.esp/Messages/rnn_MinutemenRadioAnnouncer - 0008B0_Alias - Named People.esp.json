@@ -1,0 +1,13 @@
+{
+  "FormKey": "0008B0:Alias - Named People.esp",
+  "EditorID": "rnn_MinutemenRadioAnnouncer",
+  "Description": {
+    "TargetLanguage": "English",
+    "Value": ""
+  },
+  "Name": {
+    "TargetLanguage": "English",
+    "Value": "Minuteman Major James Colton"
+  },
+  "DisplayTime": 2
+}

@@ -1,0 +1,13 @@
+{
+  "FormKey": "00081C:Alias - Named People.esp",
+  "EditorID": "rnn_BoSAirport_LvlBoSSoldier_CombatArmor_Auto_PatrolPrimeSide",
+  "Description": {
+    "TargetLanguage": "English",
+    "Value": ""
+  },
+  "Name": {
+    "TargetLanguage": "English",
+    "Value": "Initiate Ludop"
+  },
+  "DisplayTime": 2
+}

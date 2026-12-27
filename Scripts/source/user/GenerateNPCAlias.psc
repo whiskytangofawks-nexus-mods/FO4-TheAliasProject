@@ -2,6 +2,7 @@ Scriptname GenerateNPCAlias extends Quest
 
 RefCollectionAlias[] Property aliasManagers Auto Const
 ActorValue Property HasAlias Auto Const
+Keyword Property NamedPerson Auto Const ; has a name already, from the game or from Named People
 
 Struct NamesDatum
 	FormList namesList ; used to fill cache

@@ -4,6 +4,8 @@ GenerateNPCAlias Property aliasScript Auto Const
 GenerateNPCAlias:NamesDatum[] Property NamesLists Auto Const
 
 Event OnEffectStart(Actor akTarget, Actor akCaster)
-	aliasScript.generateAlias(akTarget, NamesLists)
+	if !akTarget.HasKeyword(aliasScript.NamedPerson)
+		aliasScript.generateAlias(akTarget, NamesLists)
+	endIf
 EndEvent
 

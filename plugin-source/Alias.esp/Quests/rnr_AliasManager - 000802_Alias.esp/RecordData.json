@@ -13,6 +13,11 @@
             "Object": "001950:Alias.esp"
           },
           {
+            "MutagenObjectType": "ScriptObjectProperty",
+            "Name": "NamedPerson",
+            "Object": "002B34:Alias.esp"
+          },
+          {
             "MutagenObjectType": "ScriptObjectListProperty",
             "Name": "aliasManagers",
             "Objects": [

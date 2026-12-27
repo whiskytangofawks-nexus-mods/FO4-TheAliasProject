@@ -1,0 +1,381 @@
+<!-- Created with FOMOD Creation Tool 1.7.0.37 [http://www.nexusmods.com/fallout4/mods/6821] -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
+	<moduleName>Alias</moduleName>
+	<installSteps order="Explicit">
+		<installStep name="">
+			<optionalFileGroups order="Explicit">
+				<group name="Core" type="SelectAll">
+					<plugins order="Explicit">
+						<plugin name="Framework">
+							<description>Requirement: Spell Perk Item Distributor https://www.nexusmods.com/fallout4/mods/48365&#13;&#10;
+The core of the Alias Project is framework plugin. This contains a quest that actually generates the names, as well as most of the generic names used by the different modules. If you're going to use any of the modules, you need it.&#13;&#10;
+It works by distributing a spell using SPID to the affected NPCs, that renames them using a quest alias. This means there should be zero compatibility issues, no patching required.</description>
+							<files>
+								<file source="Alias.esp" destination="Alias.esp" priority="0" />
+								<folder source="Scripts" destination="Scripts" priority="0" />
+								<file source="Alias - Framework\Alias-Framework_DISTR.ini" destination="Alias-Framework_DISTR.ini" priority="0" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional"/>
+							</typeDescriptor>
+						</plugin>
+					</plugins>
+				</group>
+			</optionalFileGroups>
+		</installStep>
+		<installStep name="Factions">
+			<optionalFileGroups order="Explicit">
+				<group name="Named People" type="SelectAtMostOne">
+					<plugins order="Explicit">
+						<plugin name="Named People">
+							<description>Gives 237 of the people who stand in the world a name of their own, always the same one: the residents, guards, workers and farmers the game leaves nameless. Needs Far Harbor.</description>
+							<files>
+								<file source="Alias - Named People.esp" destination="Alias - Named People.esp" priority="0" />
+								<file source="Alias - Named People\Alias-NamedPeople_DISTR.ini" destination="Alias-NamedPeople_DISTR.ini" priority="0" />
+							</files>
+							<typeDescriptor>
+								<dependencyType>
+									<defaultType name="NotUsable"/>
+									<patterns>
+										<pattern>
+											<dependencies operator="And">
+												<fileDependency file="DLCCoast.esm" state="Active"/>
+											</dependencies>
+											<type name="Optional"/>
+										</pattern>
+									</patterns>
+								</dependencyType>
+							</typeDescriptor>
+						</plugin>
+					</plugins>
+				</group>
+				<group name="Settlers" type="SelectAtMostOne">
+					<plugins order="Explicit">
+						<plugin name="Non-Unique Settlers">
+							<description>Gives a random first and last name combinations to generic Settlers (aka, the ones arriving at the beacon).&#13;&#10;
+Note, this does not touch Unique settlers, even if they're named "Settler". This is to avoid conflicts with mods like Nobodys Leaders for SS2, and similar mods which make use of them. Also, giving those settlers random names feels weird, they're supposed to be a family. I recommend running UNPC Lite, if you want those settlers to have names.</description>
+							<files>
+								<file source="Alias - Settler.esp" destination="Alias - Settler.esp" priority="0" />
+								<file source="Alias - Settlers\Alias-Settlers_DISTR.ini" destination="Alias-Settlers_DISTR.ini" priority="0" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional"/>
+							</typeDescriptor>
+						</plugin>
+					</plugins>
+				</group>
+				<group name="Triggermen" type="SelectAtMostOne">
+					<plugins order="Explicit">
+						<plugin name="All Triggermen">
+							<description>All Triggermen follow the structure of Nickname Lastname.</description>
+							<files>
+								<file source="Alias - Triggermen.esp" destination="Alias - Triggermen.esp" priority="0" />
+								<file source="Alias - Triggermen\Alias-Triggermen_DISTR.ini" destination="Alias-Triggermen_DISTR.ini" priority="0" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional"/>
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Legendary Only">
+							<description>Legendary Triggermen follow the structure of Nickname Lastname.</description>
+							<files>
+								<file source="Alias - Triggermen.esp" destination="Alias - Triggermen.esp" priority="0" />
+								<file source="Alias - Triggermen (Legendary)\Alias-Triggermen_DISTR.ini" destination="Alias-Triggermen_DISTR.ini" priority="0" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional"/>
+							</typeDescriptor>
+						</plugin>
+					</plugins>
+				</group>
+				<group name="Gunners" type="SelectAtMostOne">
+					<plugins order="Explicit">
+						<plugin name="All Gunners">
+							<description>All Gunners follow the structure of Rank Lastname. It won't touch Caravan Guards, or other non-hostile gunners.</description>
+							<files>
+								<file source="Alias - Gunner.esp" destination="Alias - Gunner.esp" priority="0" />
+								<file source="Alias - Gunners\Alias-Gunners_DISTR.ini" destination="Alias-Gunners_DISTR.ini" priority="0" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional"/>
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Legendary Only">
+							<description>Legendary Gunners follow the structure of Rank Lastname. It won't touch Caravan Guards, or other non-hostile gunners.</description>
+							<files>
+								<file source="Alias - Gunner.esp" destination="Alias - Gunner.esp" priority="0" />
+								<file source="Alias - Gunners (Legendary)\Alias-Gunners_DISTR.ini" destination="Alias-Gunners_DISTR.ini" priority="0" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional"/>
+							</typeDescriptor>
+						</plugin>
+					</plugins>
+				</group>
+				<group name="Raiders" type="SelectAtMostOne">
+					<plugins order="Explicit">
+						<plugin name="All Raiders">
+							<description>All raiders names follow the structure of Nickname FirstName. Different raider gangs (Forged, Trappers, Nuka World gangs) each have their own pool of nicknames. The first names are gender specific, and use the basic first name pool from the framework.</description>
+							<files>
+								<file source="Alias - Raiders.esp" destination="Alias - Raiders.esp" priority="0" />
+								<file source="Alias - Raiders\Alias-Raiders_DISTR.ini" destination="Alias-Raiders_DISTR.ini" priority="0" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional"/>
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Legendary Only">
+							<description>Legendary raiders names follow the structure of Nickname FirstName. Different raider gangs (Forged, Trappers, Nuka World gangs) each have their own pool of nicknames. The first names are gender specific, and use the basic first name pool from the framework.</description>
+							<files>
+								<file source="Alias - Raiders.esp" destination="Alias - Raiders.esp" priority="0" />
+								<file source="Alias - Raiders (Legendary)\Alias-Raiders_DISTR.ini" destination="Alias-Raiders_DISTR.ini" priority="0" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional"/>
+							</typeDescriptor>
+						</plugin>
+					</plugins>
+				</group>
+				<group name="Brotherhood" type="SelectAtMostOne">
+					<plugins order="Explicit">
+						<plugin name="All Brotherhood">
+							<description>Names consist of a Rank, based on the base rank of the NPC, and a random Surname.</description>
+							<files>
+								<file source="Alias - Brotherhood.esp" destination="Alias - Brotherhood.esp" priority="0" />
+								<file source="Alias - Brotherhood\Alias-Brotherhood_DISTR.ini" destination="Alias-Brotherhood_DISTR.ini" priority="0" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional"/>
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Legendary Only">
+							<description>Names consist of a Rank, based on the base rank of the NPC, and a random Surname.</description>
+							<files>
+								<file source="Alias - Brotherhood.esp" destination="Alias - Brotherhood.esp" priority="0" />
+								<file source="Alias - Brotherhood (Legendary)\Alias-Brotherhood_DISTR.ini" destination="Alias-Brotherhood_DISTR.ini" priority="0" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional"/>
+							</typeDescriptor>
+						</plugin>
+					</plugins>
+				</group>
+				<group name="Feral Ghouls" type="SelectAtMostOne">
+					<plugins order="Explicit">
+						<plugin name="All Feral Ghouls">
+							<description>Applies naming to all feral ghouls.</description>
+							<files>
+								<file source="Alias - Ferals.esp" destination="Alias - Ferals.esp" priority="0" />
+								<file source="Alias - Feral Ghouls\Alias-Ferals_DISTR.ini" destination="Alias-Ferals_DISTR.ini" priority="0" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional"/>
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Legendary Only">
+							<description>Applies naming to legendary feral ghouls.</description>
+							<files>
+								<file source="Alias - Ferals.esp" destination="Alias - Ferals.esp" priority="0" />
+								<file source="Alias - Feral Ghouls (Legendary)\Alias-Ferals_DISTR.ini" destination="Alias-Ferals_DISTR.ini" priority="0" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional"/>
+							</typeDescriptor>
+						</plugin>
+					</plugins>
+				</group>
+				<group name="Robots" type="SelectAtMostOne">
+					<plugins order="Explicit">
+						<plugin name="All Robots">
+							<description>Robot names for standard vanilla robots have a Type Designation, followed by a greek letter. Mechanist robots have generic robot names, while RustBot robots pull from a combination of the raider pools and robot pools.</description>
+							<files>
+								<file source="Alias - Robot.esp" destination="Alias - Robot.esp" priority="0" />
+								<file source="Alias - Robots\Alias-robots_DISTR.ini" destination="Alias-robots_DISTR.ini" priority="0" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional"/>
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Legendary Only">
+							<description>Robot names for standard vanilla robots have a Type Designation, followed by a greek letter. Mechanist robots have generic robot names, while RustBot robots pull from a combination of the raider pools and robot pools.</description>
+							<files>
+								<file source="Alias - Robot.esp" destination="Alias - Robot.esp" priority="0" />
+								<file source="Alias - Robots (legendary)\Alias-robots_DISTR.ini" destination="Alias-robots_DISTR.ini" priority="0" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional"/>
+							</typeDescriptor>
+						</plugin>
+					</plugins>
+				</group>
+				<group name="Super Mutants" type="SelectAtMostOne">
+					<plugins order="Explicit">
+						<plugin name="All Super Mutants">
+							<description>If you have Super Mutant Redux installed, Nightkin also have a tweaked distribution of names, slightly different from normal mutants.&#13;&#10;
+The base version covers all basic Super Mutants, Mutant Hounds, and Mutant Behemoths.</description>
+							<files>
+								<file source="Alias - SuperMutants.esp" destination="Alias - SuperMutants.esp" priority="0" />
+								<file source="Alias - Super Mutants\Alias-Behemouths_DISTR.ini" destination="Alias-Behemouths_DISTR.ini" priority="0" />
+								<file source="Alias - Super Mutants\Alias-MutantHounds_DISTR.ini" destination="Alias-MutantHounds_DISTR.ini" priority="0" />
+								<file source="Alias - Super Mutants\Alias-SuperMutants_DISTR.ini" destination="Alias-SuperMutants_DISTR.ini" priority="0" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional"/>
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Legendary Only">
+							<description>If you have Super Mutant Redux installed, Nightkin also have a tweaked distribution of names, slightly different from normal mutants.&#13;&#10;
+The base version covers all basic Super Mutants, Mutant Hounds, and Mutant Behemoths.</description>
+							<files>
+								<file source="Alias - SuperMutants.esp" destination="Alias - SuperMutants.esp" priority="0" />
+								<file source="Alias - Super Mutants (legendary)\Alias-MutantHounds_DISTR.ini" destination="Alias-MutantHounds_DISTR.ini" priority="0" />
+								<file source="Alias - Super Mutants (legendary)\Alias-SuperMutants_DISTR.ini" destination="Alias-SuperMutants_DISTR.ini" priority="0" />
+								<file source="Alias - Super Mutants\Alias-Behemouths_DISTR.ini" destination="Alias-Behemouths_DISTR.ini" priority="0" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional"/>
+							</typeDescriptor>
+						</plugin>
+					</plugins>
+				</group>
+				<group name="Synths" type="SelectAtMostOne">
+					<plugins order="Explicit">
+						<plugin name="All Synths">
+							<description>Synth naming follows the convention "a1-23", where a is a letter based on level, and the rest are numbers.</description>
+							<files>
+								<file source="Alias - Synth.esp" destination="Alias - Synth.esp" priority="0" />
+								<file source="Alias - Synths\Alias-Synths_DISTR.ini" destination="Alias-Synths_DISTR.ini" priority="0" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional"/>
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Legendary Only">
+							<description>Synth naming follows the convention "a1-23", where a is a letter based on level, and the rest are numbers.</description>
+							<files>
+								<file source="Alias - Synth.esp" destination="Alias - Synth.esp" priority="0" />
+								<file source="Alias - Synths (legendary)\Alias-Synths_DISTR.ini" destination="Alias-Synths_DISTR.ini" priority="0" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional"/>
+							</typeDescriptor>
+						</plugin>
+					</plugins>
+				</group>
+				<group name="Wildlife" type="SelectAtMostOne">
+					<plugins order="Explicit">
+						<plugin name="Legendary Only">
+							<description>Each type of animal has a separate pool of about 25 to 50 possible name combinations, and ONLY Legendary enemies are renamed, with the exception of Mirelurk Queens, because there aren't any Legendary Mirelurk Queens in the base game.&#13;&#10;
+Doesn't touch any vanilla records, so it should be compatible with everything, however it may not recognize NPCs added by mods if they don't follow vanilla conventions. See the specific ini _DISTR files, but general most distribution is done based on RACE, with the exception of deathclaws, which are done based on the ActorTypeDeathclaw keyword. If you want to patch mod added creatures, you can either add them to existing distributions in this mod, or create an entirely new module, see the Dinosaur Deathclaw or Chinese Yao Guai variants for simple examples of what is required to do this.&#13;&#10;
+</description>
+							<files>
+								<file source="Alias - LegendaryWildlife.esp" destination="Alias - LegendaryWildlife.esp" priority="0" />
+								<file source="Alias - Wildlife (Legendary)\Alias-Angler_DISTR.ini" destination="Alias-Angler_DISTR.ini" priority="0" />
+								<file source="Alias - Wildlife (Legendary)\Alias-Ant_DISTR.ini" destination="Alias-Ant_DISTR.ini" priority="0" />
+								<file source="Alias - Wildlife (Legendary)\Alias-Bear_DISTR.ini" destination="Alias-Bear_DISTR.ini" priority="0" />
+								<file source="Alias - Wildlife (Legendary)\Alias-Bloatfly_DISTR.ini" destination="Alias-Bloatfly_DISTR.ini" priority="0" />
+								<file source="Alias - Wildlife (Legendary)\Alias-Bloodbug_DISTR.ini" destination="Alias-Bloodbug_DISTR.ini" priority="0" />
+								<file source="Alias - Wildlife (Legendary)\Alias-Bloodworm_DISTR.ini" destination="Alias-Bloodworm_DISTR.ini" priority="0" />
+								<file source="Alias - Wildlife (Legendary)\Alias-Cricket_DISTR.ini" destination="Alias-Cricket_DISTR.ini" priority="0" />
+								<file source="Alias - Wildlife (Legendary)\Alias-Deathclaws_DISTR.ini" destination="Alias-Deathclaws_DISTR.ini" priority="0" />
+								<file source="Alias - Wildlife (Legendary)\Alias-Dog_DISTR.ini" destination="Alias-Dog_DISTR.ini" priority="0" />
+								<file source="Alias - Wildlife (Legendary)\Alias-FogCrawler_DISTR.ini" destination="Alias-FogCrawler_DISTR.ini" priority="0" />
+								<file source="Alias - Wildlife (Legendary)\Alias-Gulper_DISTR.ini" destination="Alias-Gulper_DISTR.ini" priority="0" />
+								<file source="Alias - Wildlife (Legendary)\Alias-Mirelurk_DISTR.ini" destination="Alias-Mirelurk_DISTR.ini" priority="0" />
+								<file source="Alias - Wildlife (Legendary)\Alias-MirelurkHunter_DISTR.ini" destination="Alias-MirelurkHunter_DISTR.ini" priority="0" />
+								<file source="Alias - Wildlife (Legendary)\Alias-MirelurkKing_DISTR.ini" destination="Alias-MirelurkKing_DISTR.ini" priority="0" />
+								<file source="Alias - Wildlife (Legendary)\Alias-MirelurkQueen_DISTR.ini" destination="Alias-MirelurkQueen_DISTR.ini" priority="0" />
+								<file source="Alias - Wildlife (Legendary)\Alias-Molerat_DISTR.ini" destination="Alias-Molerat_DISTR.ini" priority="0" />
+								<file source="Alias - Wildlife (Legendary)\Alias-Rat_DISTR.ini" destination="Alias-Rat_DISTR.ini" priority="0" />
+								<file source="Alias - Wildlife (Legendary)\Alias-Roach_DISTR.ini" destination="Alias-Roach_DISTR.ini" priority="0" />
+								<file source="Alias - Wildlife (Legendary)\Alias-Scorpion_DISTR.ini" destination="Alias-Scorpion_DISTR.ini" priority="0" />
+								<file source="Alias - Wildlife (Legendary)\Alias-Spider_DISTR.ini" destination="Alias-Spider_DISTR.ini" priority="0" />
+								<file source="Alias - Wildlife (Legendary)\Alias-Stag_DISTR.ini" destination="Alias-Stag_DISTR.ini" priority="0" />
+								<file source="Alias - Wildlife (Legendary)\Alias-Stingwing_DISTR.ini" destination="Alias-Stingwing_DISTR.ini" priority="0" />
+								<file source="Alias - Wildlife (Legendary)\Alias-Swarm_DISTR.ini" destination="Alias-Swarm_DISTR.ini" priority="0" />
+								<file source="Alias - Wildlife (Legendary)\Alias-Wolf_DISTR.ini" destination="Alias-Wolf_DISTR.ini" priority="0" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional"/>
+							</typeDescriptor>
+						</plugin>
+					</plugins>
+				</group>
+			</optionalFileGroups>
+		</installStep>
+		<installStep name="Bonus">
+			<optionalFileGroups order="Explicit">
+				<group name="Dinosaur Deathclaws" type="SelectAtMostOne">
+					<plugins order="Explicit">
+						<plugin name="All Deathclaws">
+							<description>Give All Deathclaws randomized fake dinosaur names.&#13;&#10;
+This will replace naming for Deathclaws from Legendary Wildlife if selected from the previous step.</description>
+							<files>
+								<file source="Alias - Deathclaws.esp" destination="Alias - Deathclaws.esp" priority="0" />
+								<file source="Alias - Deathclaws\Alias-Deathclaws_DISTR.ini" destination="Alias-Deathclaws_DISTR.ini" priority="1" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional"/>
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Legendary Only">
+							<description>Give Legendary Deathclaws randomized fake dinosaur names.&#13;&#10;
+This will replace naming for Deathclaws from Legendary Wildlife if selected from the previous step.</description>
+							<files>
+								<file source="Alias - Deathclaws.esp" destination="Alias - Deathclaws.esp" priority="0" />
+								<file source="Alias - Deathclaws (legendary)\Alias-Deathclaws_DISTR.ini" destination="Alias-Deathclaws_DISTR.ini" priority="1" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional"/>
+							</typeDescriptor>
+						</plugin>
+					</plugins>
+				</group>
+				<group name="Lovecraftian Fogcrawlers" type="SelectAtMostOne">
+					<plugins order="Explicit">
+						<plugin name="All Fogcrawlers">
+							<description>This is a fairly simple mod, that uses a few of the the Alias framework and 26 Lovecrafting sounding syllables to generate names of 2 to 5 syllables in length, that the human mouth was not meant to pronounce.&#13;&#10;
+This will replace naming for Fogcrawlers from Legendary Wildlife if selected from the previous step.</description>
+							<files>
+								<file source="Alias - LovecraftianFogCrawlers.esp" destination="Alias - LovecraftianFogCrawlers.esp" priority="0" />
+								<file source="Alias - Fog Crawlers\Alias-FogCrawler_DISTR.ini" destination="Alias-FogCrawler_DISTR.ini" priority="1" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional"/>
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Legendary Only">
+							<description>This is a fairly simple mod, that uses a few of the the Alias framework and 26 Lovecrafting sounding syllables to generate names of 2 to 5 syllables in length, that the human mouth was not meant to pronounce.&#13;&#10;
+This will replace naming for Fogcrawlers from Legendary Wildlife if selected from the previous step.</description>
+							<files>
+								<file source="Alias - LovecraftianFogCrawlers.esp" destination="Alias - LovecraftianFogCrawlers.esp" priority="0" />
+								<file source="Alias - Fog Crawlers (Legendary)\Alias-FogCrawler_DISTR.ini" destination="Alias-FogCrawler_DISTR.ini" priority="1" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional"/>
+							</typeDescriptor>
+						</plugin>
+					</plugins>
+				</group>
+				<group name="Chinese Yao Guai" type="SelectAtMostOne">
+					<plugins order="Explicit">
+						<plugin name="Legendary Only">
+							<description>Named by descendants of those held in Chinese internment camps before the Great War, yao guai are mutated American black bears...&#13;&#10;
+So, if they were named by Chinese speakers, why not give their legendary variants Chinese names?&#13;&#10;
+&#13;&#10;
+This uses a pool of 5 prefixes and 5 suffixes, for a possible 25 name combinations, all in the best Chinese Google Translate can muster. If there are any actual Chinese speakers out there who want to suggest some better name pools, feel free.&#13;&#10;
+This will replace naming for Fogcrawlers from Legendary Wildlife if selected from the previous step.</description>
+							<files>
+								<file source="Alias - ChineseYaoGuai.esp" destination="Alias - ChineseYaoGuai.esp" priority="0" />
+								<file source="Alias - Yao Guai\Alias-Bear_DISTR.ini" destination="Alias-Bear_DISTR.ini" priority="1" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional"/>
+							</typeDescriptor>
+						</plugin>
+					</plugins>
+				</group>
+			</optionalFileGroups>
+		</installStep>
+	</installSteps>
+</config>

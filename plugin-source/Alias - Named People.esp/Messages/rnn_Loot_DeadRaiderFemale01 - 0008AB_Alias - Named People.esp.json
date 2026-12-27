@@ -1,0 +1,13 @@
+{
+  "FormKey": "0008AB:Alias - Named People.esp",
+  "EditorID": "rnn_Loot_DeadRaiderFemale01",
+  "Description": {
+    "TargetLanguage": "English",
+    "Value": ""
+  },
+  "Name": {
+    "TargetLanguage": "English",
+    "Value": "Raider"
+  },
+  "DisplayTime": 2
+}

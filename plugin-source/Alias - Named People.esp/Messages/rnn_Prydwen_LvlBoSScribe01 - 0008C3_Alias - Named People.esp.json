@@ -1,0 +1,13 @@
+{
+  "FormKey": "0008C3:Alias - Named People.esp",
+  "EditorID": "rnn_Prydwen_LvlBoSScribe01",
+  "Description": {
+    "TargetLanguage": "English",
+    "Value": ""
+  },
+  "Name": {
+    "TargetLanguage": "English",
+    "Value": "Scribe Chance"
+  },
+  "DisplayTime": 2
+}
